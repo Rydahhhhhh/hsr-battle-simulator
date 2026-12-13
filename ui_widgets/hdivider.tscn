@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://ksvfnjjfnivo"]
+
+[ext_resource type="Script" uid="uid://cp5s273vpdo1o" path="res://ui_widgets/hdivider.gd" id="1_6khyl"]
+
+[sub_resource type="SystemFont" id="SystemFont_272bh"]
+font_names = PackedStringArray("Segoe UI")
+font_weight = 700
+subpixel_positioning = 0
+
+[sub_resource type="Theme" id="Theme_1bvp3"]
+Label/fonts/font = SubResource("SystemFont_272bh")
+
+[node name="Horizontal Divider" type="HBoxContainer" unique_id=1692644733]
+size_flags_horizontal = 17
+script = ExtResource("1_6khyl")
+
+[node name="Left divider bar" type="MarginContainer" parent="." unique_id=1274269516]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+metadata/_edit_group_ = true
+
+[node name="Left divider color" type="ColorRect" parent="Left divider bar" unique_id=716279822]
+custom_minimum_size = Vector2(0, 1)
+custom_maximum_size = Vector2(-1, 1)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0, 0, 0, 1)
+
+[node name="Divider label" type="Label" parent="." unique_id=214611961]
+layout_mode = 2
+theme = SubResource("Theme_1bvp3")
+theme_type_variation = &"HeaderLarge"
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Right divider bar" type="MarginContainer" parent="." unique_id=1548936775]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+metadata/_edit_group_ = true
+
+[node name="Right divider color" type="ColorRect" parent="Right divider bar" unique_id=1993058350]
+custom_minimum_size = Vector2(0, 1)
+custom_maximum_size = Vector2(-1, 1)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0, 0, 0, 1)

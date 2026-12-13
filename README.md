@@ -1,0 +1,2 @@
+# hsr-battle-simulator
+

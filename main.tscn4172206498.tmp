@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://dpkj6moeg5oca"]
+
+[ext_resource type="Script" uid="uid://cnkwk2jdxpb2g" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://ksvfnjjfnivo" path="res://ui_widgets/hdivider.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dkbt60d15vv2k" path="res://ui_widgets/character_select_info.tscn" id="3_h2yge"]
+
+[node name="Main" type="Control" unique_id=53155175]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2042566168]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.13725491, 0.1254902, 0.14117648, 1)
+metadata/_edit_lock_ = true
+
+[node name="CodeEdit" type="CodeEdit" parent="." unique_id=1780938090]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "saber char lvl=80/80 eidolons=6 trace=6,10,10,10 +params=[start_hp=10,start_hp%=0.31];
+saber add lightcone=\"coronation\" superimpose=1 lvl=80/80;
+saber add set=\"eagle\" count=4;
+saber add stats  atk=352 cd=0.648 atk%=0.432 wind%=0.388 err=0.194; #main
+
+saber add stats hp%=0.1 cr=0.12 wind%=0.224 # Trace bonuses
+
+saber add stats hp=705 hp%=0.082 cr=0.055 cd=0.226 hr=0.034
+saber add stats atk=352 hp=38 cr=0.084 cd=0.174 efr=0.043
+saber add stats cd=0.648 atk=42 atk%=0.043 def%=0.097 cr=0.093
+saber add stats atk%=0.432 hp=42 atk=57 cr=0.123 ehr=0.034
+saber add stats wind%=0.388 hp=76 cr=0.093 cd=0.103 er=0.82
+saber add stats err=0.194 hp%=0.034 atk%=0.077 cr=0.081 efr=0.077
+
+
+"
+highlight_current_line = true
+line_folding = true
+gutters_draw_line_numbers = true
+code_completion_enabled = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1703757700]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="ScrollContainer" unique_id=1926885506]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/Control" unique_id=787550930]
+custom_maximum_size = Vector2(1440, -1)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/Control/MarginContainer" unique_id=663831675]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/Control/MarginContainer/VBoxContainer" unique_id=603379315]
+layout_mode = 2
+size_flags_horizontal = 17
+
+[node name="Button" type="Button" parent="ScrollContainer/Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1782423959]
+layout_mode = 2
+text = "Simulator"
+
+[node name="Button2" type="Button" parent="ScrollContainer/Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=912529615]
+layout_mode = 2
+text = "Results"
+
+[node name="Button3" type="Button" parent="ScrollContainer/Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1528621924]
+layout_mode = 2
+text = "Sample"
+
+[node name="Horizontal Divider" parent="ScrollContainer/Control/MarginContainer/VBoxContainer" unique_id=1692644733 instance=ExtResource("2_h2yge")]
+layout_mode = 2
+color = Color(0.4, 0.34117648, 0.43137255, 1)
+
+[node name="HFlowContainer" type="HFlowContainer" parent="ScrollContainer/Control/MarginContainer/VBoxContainer" unique_id=1428683006]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+theme_override_constants/h_separation = 0
+
+[node name="MarginContainer" parent="ScrollContainer/Control/MarginContainer/VBoxContainer/HFlowContainer" unique_id=1446187186 instance=ExtResource("3_h2yge")]
+layout_mode = 2
+
+[node name="MarginContainer2" parent="ScrollContainer/Control/MarginContainer/VBoxContainer/HFlowContainer" unique_id=997802417 instance=ExtResource("3_h2yge")]
+layout_mode = 2
+
+[node name="MarginContainer3" parent="ScrollContainer/Control/MarginContainer/VBoxContainer/HFlowContainer" unique_id=189622101 instance=ExtResource("3_h2yge")]
+layout_mode = 2
+
+[node name="MarginContainer4" parent="ScrollContainer/Control/MarginContainer/VBoxContainer/HFlowContainer" unique_id=535507502 instance=ExtResource("3_h2yge")]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/Control/MarginContainer/VBoxContainer" unique_id=1225457148]
+layout_mode = 2
+theme_override_constants/margin_left = 8
