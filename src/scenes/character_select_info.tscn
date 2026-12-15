@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dkbt60d15vv2k"]
+
+[ext_resource type="Script" uid="uid://cq7kwqbdufew6" path="res://src/scenes/character_select_info.gd" id="1_tc67c"]
+[ext_resource type="Texture2D" uid="uid://dcfmxv4kicc6a" path="res://src/assets/textures/SubTabIcon_1014.png" id="2_itto0"]
+[ext_resource type="Texture2D" uid="uid://o38irf0wpfwv" path="res://src/assets/textures/23045.png" id="3_itto0"]
+[ext_resource type="PackedScene" uid="uid://cua5w7qf0ev1c" path="res://src/scenes/relic_info.tscn" id="4_fvfym"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgrex"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.1764706, 0.15686275, 0.18431373, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.34117648, 0.43137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d8svl"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.25882354, 0.21568628, 0.27058825, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.34117648, 0.43137255, 1)
+
+[node name="Character select info" type="MarginContainer" unique_id=1446187186]
+offset_right = 364.0
+offset_bottom = 597.0
+size_flags_horizontal = 19
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+script = ExtResource("1_tc67c")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=658955479]
+visible = false
+layout_mode = 2
+color = Color(0.1764706, 0.15686275, 0.18431373, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=929807018]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+theme_override_styles/panel = SubResource("StyleBoxFlat_jgrex")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1854832612]
+layout_mode = 2
+
+[node name="Charater Banner Image" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=787665557]
+texture_filter = 6
+custom_minimum_size = Vector2(332, 115)
+custom_maximum_size = Vector2(332, 115)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+texture = ExtResource("2_itto0")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="LC Container" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=516421003]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d8svl")
+metadata/_edit_group_ = true
+
+[node name="LC Inner Container" type="HBoxContainer" parent="PanelContainer/VBoxContainer/LC Container" unique_id=2051560784]
+layout_mode = 2
+
+[node name="Lightone Image" type="TextureRect" parent="PanelContainer/VBoxContainer/LC Container/LC Inner Container" unique_id=2096231000]
+texture_filter = 4
+layout_mode = 2
+texture = ExtResource("3_itto0")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/LC Container/LC Inner Container" unique_id=401075168]
+layout_mode = 2
+
+[node name="Lightone Name" type="Label" parent="PanelContainer/VBoxContainer/LC Container/LC Inner Container/VBoxContainer" unique_id=1222890302]
+layout_mode = 2
+text = "Indelible Promise"
+
+[node name="Lightocne Level" type="Label" parent="PanelContainer/VBoxContainer/LC Container/LC Inner Container/VBoxContainer" unique_id=839525941]
+layout_mode = 2
+text = "Lvl 80/80"
+
+[node name="Relic Info" parent="PanelContainer/VBoxContainer" unique_id=313022798 instance=ExtResource("4_fvfym")]
+layout_mode = 2
+
+[node name="Invisible Node" type="Control" parent="PanelContainer/VBoxContainer" unique_id=1305631384]
+layout_mode = 2

@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://d3sd5ndwb8qoj"]
+
+[ext_resource type="Script" uid="uid://dyt3m2bn2ccd5" path="res://src/scenes/team_details_container.gd" id="1_b0jlb"]
+[ext_resource type="Script" uid="uid://d2mgpc5j3ebv0" path="res://src/scenes/team_details.gd" id="1_gbkbu"]
+[ext_resource type="PackedScene" uid="uid://dkbt60d15vv2k" path="res://src/scenes/character_select_info.tscn" id="2_b0jlb"]
+[ext_resource type="Texture2D" uid="uid://cm4h2vojkwpkm" path="res://src/assets/textures/TabIcon_1409.png" id="4_04xtq"]
+
+[node name="Team Details Container" type="Container" unique_id=229986326]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b0jlb")
+metadata/_edit_group_ = true
+
+[node name="Team Details" type="Container" parent="." unique_id=1932556207]
+layout_mode = 2
+size_flags_vertical = 19
+script = ExtResource("1_gbkbu")
+
+[node name="Char1" parent="Team Details" unique_id=1446187186 instance=ExtResource("2_b0jlb")]
+layout_mode = 2
+size_flags_stretch_ratio = 2.0
+
+[node name="Char2" parent="Team Details" unique_id=1575521265 instance=ExtResource("2_b0jlb")]
+layout_mode = 2
+size_flags_stretch_ratio = 2.0
+
+[node name="Char3" parent="Team Details" unique_id=1573791508 instance=ExtResource("2_b0jlb")]
+layout_mode = 2
+
+[node name="Charater Banner Image" parent="Team Details/Char3/PanelContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 1854832612) index="0" unique_id=787665557]
+texture = ExtResource("4_04xtq")
+
+[node name="HP Stat container" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="0" unique_id=1099656245]
+can_hide = false
+
+[node name="Atk Stat Container" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="1" unique_id=1999599882]
+can_hide = false
+
+[node name="Def Stat Container" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="2" unique_id=425947494]
+can_hide = false
+
+[node name="Spd Stat Container" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="3" unique_id=71044457]
+can_hide = false
+
+[node name="cr" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="4" unique_id=1226901189]
+can_hide = false
+
+[node name="cd" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="5" unique_id=361395506]
+can_hide = false
+
+[node name="break effect" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="6" unique_id=1315175741]
+can_hide = false
+
+[node name="healing" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="7" unique_id=1641480428]
+can_hide = false
+
+[node name="err" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="8" unique_id=728362852]
+can_hide = false
+
+[node name="effect hit rate" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="9" unique_id=743522042]
+can_hide = false
+
+[node name="effect res" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="10" unique_id=1609817485]
+can_hide = false
+
+[node name="elation" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="11" unique_id=195637103]
+can_hide = false
+
+[node name="Physical Dmg boost" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="12" unique_id=710544468]
+can_hide = false
+
+[node name="Fire" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="13" unique_id=1852740579]
+can_hide = false
+
+[node name="Ice" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="14" unique_id=1384426556]
+can_hide = false
+
+[node name="Lightning" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="15" unique_id=703892123]
+can_hide = false
+
+[node name="Wind" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="16" unique_id=499216745]
+can_hide = false
+
+[node name="Quantumn" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="17" unique_id=1670051002]
+can_hide = false
+
+[node name="Imaginary" parent="Team Details/Char3/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1573791508, 2020921011) index="18" unique_id=1043681253]
+can_hide = false
+
+[node name="Char4" parent="Team Details" unique_id=1592622390 instance=ExtResource("2_b0jlb")]
+layout_mode = 2
+
+[node name="HP Stat container" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="0" unique_id=1099656245]
+can_hide = false
+
+[node name="Atk Stat Container" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="1" unique_id=1999599882]
+can_hide = false
+
+[node name="Def Stat Container" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="2" unique_id=425947494]
+can_hide = false
+
+[node name="Spd Stat Container" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="3" unique_id=71044457]
+can_hide = false
+
+[node name="cr" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="4" unique_id=1226901189]
+can_hide = false
+
+[node name="cd" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="5" unique_id=361395506]
+can_hide = false
+
+[node name="break effect" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="6" unique_id=1315175741]
+can_hide = false
+
+[node name="healing" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="7" unique_id=1641480428]
+can_hide = false
+
+[node name="err" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="8" unique_id=728362852]
+can_hide = false
+
+[node name="effect hit rate" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="9" unique_id=743522042]
+can_hide = false
+
+[node name="effect res" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="10" unique_id=1609817485]
+can_hide = false
+
+[node name="elation" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="11" unique_id=195637103]
+can_hide = false
+
+[node name="Physical Dmg boost" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="12" unique_id=710544468]
+can_hide = false
+
+[node name="Fire" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="13" unique_id=1852740579]
+can_hide = false
+
+[node name="Ice" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="14" unique_id=1384426556]
+can_hide = false
+
+[node name="Lightning" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="15" unique_id=703892123]
+can_hide = false
+
+[node name="Wind" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="16" unique_id=499216745]
+can_hide = false
+
+[node name="Quantumn" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="17" unique_id=1670051002]
+can_hide = false
+
+[node name="Imaginary" parent="Team Details/Char4/PanelContainer/VBoxContainer/Relic Info/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1592622390, 2020921011) index="18" unique_id=1043681253]
+can_hide = false
+
+[editable path="Team Details/Char3"]
+[editable path="Team Details/Char4"]

@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://cua5w7qf0ev1c"]
+
+[ext_resource type="StyleBox" uid="uid://dsvan0dgdy1md" path="res://src/assets/styles/1px_border_#423745.tres" id="1_go4l1"]
+[ext_resource type="PackedScene" uid="uid://cv06abeby775d" path="res://src/scenes/character_select_info_stat_line.tscn" id="1_mn2nq"]
+[ext_resource type="Script" uid="uid://cx0kbxnxqm0r2" path="res://src/scenes/relic_info_container.gd" id="2_f051m"]
+[ext_resource type="Texture2D" uid="uid://d330mjb0chsce" path="res://src/assets/textures/IconMaxHP.png" id="2_go4l1"]
+[ext_resource type="Texture2D" uid="uid://dgikfvufvmd38" path="res://src/assets/textures/IconAttack.png" id="3_f051m"]
+[ext_resource type="Texture2D" uid="uid://0miisu4upgs" path="res://src/assets/textures/IconDefence.png" id="4_spidl"]
+[ext_resource type="Texture2D" uid="uid://d3q87cnykw4vp" path="res://src/assets/textures/IconSpeed.png" id="5_5u2y5"]
+[ext_resource type="Texture2D" uid="uid://dfkiayd8rjpck" path="res://src/assets/textures/IconCriticalChance.png" id="6_h66p3"]
+[ext_resource type="Texture2D" uid="uid://dggudt25x57b1" path="res://src/assets/textures/IconCriticalDamage.png" id="7_sgsub"]
+[ext_resource type="Texture2D" uid="uid://bniivny3pplm7" path="res://src/assets/textures/IconBreakUp.png" id="8_8mbij"]
+[ext_resource type="Texture2D" uid="uid://btkxt0e35rvh5" path="res://src/assets/textures/IconHealRatio.png" id="9_74w5n"]
+[ext_resource type="Texture2D" uid="uid://dr5dych61ejem" path="res://src/assets/textures/IconEnergyRecovery.png" id="10_ksfqb"]
+[ext_resource type="Texture2D" uid="uid://c1fluqseowdt" path="res://src/assets/textures/IconStatusProbability.png" id="11_jxq8c"]
+[ext_resource type="Texture2D" uid="uid://csqga11mdxxh4" path="res://src/assets/textures/IconStatusResistance.png" id="12_nyt6d"]
+[ext_resource type="Texture2D" uid="uid://bt176gjh60pip" path="res://src/assets/textures/IconJoy.png" id="13_pi163"]
+[ext_resource type="Texture2D" uid="uid://csof6wep18yh7" path="res://src/assets/textures/IconPhysicalAddedRatio.png" id="14_48mi3"]
+[ext_resource type="Texture2D" uid="uid://nc3x5by2csvx" path="res://src/assets/textures/IconFireAddedRatio.png" id="15_8ukm4"]
+[ext_resource type="Texture2D" uid="uid://rtiujx0xr852" path="res://src/assets/textures/IconIceAddedRatio.png" id="16_gtitt"]
+[ext_resource type="Texture2D" uid="uid://dednk420io2wk" path="res://src/assets/textures/IconThunderAddedRatio.png" id="17_oilug"]
+[ext_resource type="Texture2D" uid="uid://bc1avh7e5p8lw" path="res://src/assets/textures/IconWindAddedRatio.png" id="18_5ejo0"]
+[ext_resource type="Texture2D" uid="uid://b22syfg18aigq" path="res://src/assets/textures/IconQuantumAddedRatio.png" id="19_28h4j"]
+[ext_resource type="Texture2D" uid="uid://bpu2np8fnlnwo" path="res://src/assets/textures/IconImaginaryAddedRatio.png" id="20_myw0v"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mn2nq"]
+font_size = 20
+
+[node name="Relic Info Container" type="PanelContainer" unique_id=313022798]
+offset_right = 495.0
+offset_bottom = 546.0
+theme_override_styles/panel = ExtResource("1_go4l1")
+script = ExtResource("2_f051m")
+metadata/_edit_group_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2120855693]
+layout_mode = 2
+
+[node name="Relic Stats (w_o Set Effects)" type="Label" parent="VBoxContainer" unique_id=742612603]
+layout_mode = 2
+text = "Relic Stats (w/o Set Effects)"
+label_settings = SubResource("LabelSettings_mn2nq")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1110285159]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=1311691271]
+layout_mode = 2
+
+[node name="HP Stat" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1099656245 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("2_go4l1")
+stat_name = "HP / HP%"
+flat_value = 123.0
+percent_value = 133.0
+
+[node name="Atk Stat" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1657094801 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("3_f051m")
+stat_name = "ATK / ATK%"
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Def Stat" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1433546873 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("4_spidl")
+stat_name = "ATK / ATK%"
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Spd Stat" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=403602454 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("5_5u2y5")
+stat_name = "Speed"
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Crit Rate" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1831759109 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("6_h66p3")
+stat_name = "CRIT Rate"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Crit Dmg" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=2052039479 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("7_sgsub")
+stat_name = "CRIT DMG"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Break Effect" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=2015512029 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("8_8mbij")
+stat_name = "Break Effect"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Outgoing Healing Boost" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1609815595 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("9_74w5n")
+stat_name = "Outgoing Healing Boost"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Energy Regen Rate" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=238123047 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("10_ksfqb")
+stat_name = "Energy Regen Rate"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Effect Hit Rate" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=141872855 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("11_jxq8c")
+stat_name = "Effect Hit Rate"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Effect RES" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1049885797 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("12_nyt6d")
+stat_name = "Effect RES"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Elation" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=2071450349 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("13_pi163")
+stat_name = "Elation"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Physical DMG boost" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1654799542 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("14_48mi3")
+stat_name = "Physical DMG Boost"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Fire DMG Boost" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=155863752 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("15_8ukm4")
+stat_name = "Fire DMG Boost"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Ice DMG Boost" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1101800381 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("16_gtitt")
+stat_name = "Ice DMG Boost"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Lightning DMG Boost" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1115056142 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("17_oilug")
+stat_name = "Lightning DMG Boost"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Wind DMG Boost" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=2054934696 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("18_5ejo0")
+stat_name = "Wind DMG Boost"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Quantumn DMG Boost" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1230376293 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("19_28h4j")
+stat_name = "Quantumn DMG Boost"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0
+
+[node name="Imaginary DMG Boost" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=204791503 instance=ExtResource("1_mn2nq")]
+layout_mode = 2
+icon = ExtResource("20_myw0v")
+stat_name = "Imaginary DMG Boost"
+can_hide = false
+flat_value = 12.0
+percent_value = 133.0

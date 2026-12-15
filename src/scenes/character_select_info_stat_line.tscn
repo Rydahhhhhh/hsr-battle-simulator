@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cv06abeby775d"]
+
+[ext_resource type="Script" uid="uid://yr0kuid12o5t" path="res://src/scenes/character_select_info_stat_line.gd" id="1_ymlon"]
+[ext_resource type="Texture2D" uid="uid://btkxt0e35rvh5" path="res://src/assets/textures/IconHealRatio.png" id="2_ymlon"]
+
+[node name="Stat info line" type="HBoxContainer" unique_id=1099656245]
+offset_right = 453.0
+offset_bottom = 21.0
+theme_override_constants/separation = 8
+script = ExtResource("1_ymlon")
+
+[node name="Icon display" type="TextureRect" parent="." unique_id=528675561]
+custom_maximum_size = Vector2(20, -1)
+layout_mode = 2
+texture = ExtResource("2_ymlon")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Stat name label" type="Label" parent="." unique_id=1954204480]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 4.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "Outgoing Healing Boost"
+autowrap_mode = 3
+
+[node name="Stat value flat label" type="Label" parent="." unique_id=90104265]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "12312312312313131"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Stat value percent label" type="Label" parent="." unique_id=1383646675]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "345%"
+horizontal_alignment = 2
+vertical_alignment = 1
