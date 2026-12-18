@@ -27,8 +27,8 @@
 font_size = 20
 
 [node name="Relic Info Container" type="PanelContainer" unique_id=313022798]
-offset_right = 495.0
-offset_bottom = 546.0
+offset_right = 260.0
+offset_bottom = 687.0
 theme_override_styles/panel = ExtResource("1_go4l1")
 script = ExtResource("2_f051m")
 metadata/_edit_group_ = true
@@ -81,7 +81,6 @@ percent_value = 133.0
 layout_mode = 2
 icon = ExtResource("6_h66p3")
 stat_name = "CRIT Rate"
-can_hide = false
 flat_value = 12.0
 percent_value = 133.0
 
@@ -89,7 +88,6 @@ percent_value = 133.0
 layout_mode = 2
 icon = ExtResource("7_sgsub")
 stat_name = "CRIT DMG"
-can_hide = false
 flat_value = 12.0
 percent_value = 133.0
 
@@ -182,6 +180,7 @@ flat_value = 12.0
 percent_value = 133.0
 
 [node name="Quantumn DMG Boost" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1230376293 instance=ExtResource("1_mn2nq")]
+visible = false
 layout_mode = 2
 icon = ExtResource("19_28h4j")
 stat_name = "Quantumn DMG Boost"

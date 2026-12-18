@@ -1,10 +1,53 @@
 [gd_scene format=3 uid="uid://dpkj6moeg5oca"]
 
 [ext_resource type="Script" uid="uid://cnkwk2jdxpb2g" path="res://src/scripts/main.gd" id="1_o81g6"]
-[ext_resource type="Script" uid="uid://b2ytj743lin1l" path="res://src/scenes/sim_main.gd" id="2_dbro3"]
 [ext_resource type="PackedScene" uid="uid://ksvfnjjfnivo" path="res://src/scenes/hdivider.tscn" id="3_2lg1k"]
 [ext_resource type="PackedScene" uid="uid://d3sd5ndwb8qoj" path="res://src/scenes/team_details.tscn" id="4_5lsyw"]
+[ext_resource type="SystemFont" uid="uid://cbr6yn1tkgf3m" path="res://src/assets/fonts/segoe_ui_bold.tres" id="5_dbro3"]
 [ext_resource type="Script" uid="uid://c7tt00howrpe1" path="res://src/scripts/class_names/resources/gc_sim_highlighter.gd" id="5_kokaf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o81g6"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dbro3"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.28627452, 0.23921569, 0.3019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2lg1k"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.28627452, 0.23921569, 0.3019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5lsyw"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.31764707, 0.26666668, 0.34117648, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
 
 [sub_resource type="SyntaxHighlighter" id="SyntaxHighlighter_5sqtr"]
 script = ExtResource("5_kokaf")
@@ -18,78 +61,157 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o81g6")
-metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
 
-[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1703757700]
-clip_contents = false
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2133442886]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/_edit_group_ = true
 
-[node name="Container" type="Container" parent="ScrollContainer" unique_id=2049017392]
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer" unique_id=691282485]
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 19
-script = ExtResource("2_dbro3")
 
-[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/Container" unique_id=200470043]
+[node name="Control" type="Control" parent="ScrollContainer/HBoxContainer" unique_id=257508696]
 layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
+size_flags_horizontal = 19
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/Container/MarginContainer" unique_id=426612351]
+[node name="PanelContainer" type="PanelContainer" parent="ScrollContainer/HBoxContainer" unique_id=2075532710]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_o81g6")
+metadata/_edit_group_ = true
 
-[node name="Buttons Container" type="HBoxContainer" parent="ScrollContainer/Container/MarginContainer/VBoxContainer" unique_id=1704118947]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/HBoxContainer/PanelContainer" unique_id=426612351]
+custom_minimum_size = Vector2(1440, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 19
+
+[node name="Buttons Container" type="HBoxContainer" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1704118947]
 layout_mode = 2
 size_flags_vertical = 16
 
-[node name="Button" type="Button" parent="ScrollContainer/Container/MarginContainer/VBoxContainer/Buttons Container" unique_id=945548310]
+[node name="Button" type="Button" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/Buttons Container" unique_id=945548310]
 layout_mode = 2
 text = "Simulator"
 
-[node name="Button2" type="Button" parent="ScrollContainer/Container/MarginContainer/VBoxContainer/Buttons Container" unique_id=1996039926]
+[node name="Button2" type="Button" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/Buttons Container" unique_id=1996039926]
 layout_mode = 2
 text = "Results"
 
-[node name="Button3" type="Button" parent="ScrollContainer/Container/MarginContainer/VBoxContainer/Buttons Container" unique_id=1217088170]
+[node name="Button3" type="Button" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/Buttons Container" unique_id=1217088170]
 layout_mode = 2
 text = "Sample"
 
-[node name="HDivider" parent="ScrollContainer/Container/MarginContainer/VBoxContainer" unique_id=1692644733 instance=ExtResource("3_2lg1k")]
+[node name="HDivider" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1692644733 instance=ExtResource("3_2lg1k")]
 layout_mode = 2
 text = "Team"
 color = Color(0.4, 0.34117648, 0.43137255, 1)
 
-[node name="Team Details" parent="ScrollContainer/Container/MarginContainer/VBoxContainer" unique_id=229986326 instance=ExtResource("4_5lsyw")]
+[node name="Team Details" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=229986326 instance=ExtResource("4_5lsyw")]
 layout_mode = 2
-size_flags_vertical = 0
 
-[node name="HDivider2" parent="ScrollContainer/Container/MarginContainer/VBoxContainer" unique_id=2048167868 instance=ExtResource("3_2lg1k")]
+[node name="HDivider2" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=2048167868 instance=ExtResource("3_2lg1k")]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Name Search"
 color = Color(0.4, 0.34117648, 0.43137255, 1)
 
-[node name="HDivider3" parent="ScrollContainer/Container/MarginContainer/VBoxContainer" unique_id=376842098 instance=ExtResource("3_2lg1k")]
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=2097811567]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="GridContainer" type="GridContainer" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer" unique_id=421183183]
+layout_mode = 2
+theme_override_constants/v_separation = 12
+columns = 3
+
+[node name="Button" type="Button" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=159520287]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_dbro3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dbro3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2lg1k")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5lsyw")
+text = "Characters"
+
+[node name="Button2" type="Button" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=428808787]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_dbro3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dbro3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2lg1k")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5lsyw")
+text = "Lightcones"
+
+[node name="Button3" type="Button" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=686576084]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_dbro3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dbro3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2lg1k")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5lsyw")
+text = "Relics"
+
+[node name="Button4" type="Button" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=1321409604]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_dbro3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dbro3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2lg1k")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5lsyw")
+text = "Enemies"
+
+[node name="Button5" type="Button" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=565638147]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_dbro3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dbro3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2lg1k")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5lsyw")
+text = "Actions"
+
+[node name="Button6" type="Button" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=317131427]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_dbro3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dbro3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2lg1k")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5lsyw")
+text = "Stats"
+
+[node name="HDivider3" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=376842098 instance=ExtResource("3_2lg1k")]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Action List"
 color = Color(0.4, 0.34117648, 0.43137255, 1)
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="ScrollContainer/Container/MarginContainer/VBoxContainer" unique_id=465871480]
+[node name="Config Editor" type="CodeEdit" parent="ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=896685689]
+custom_minimum_size = Vector2(0, 800)
 layout_mode = 2
-size_flags_vertical = 0
-
-[node name="CodeEdit" type="CodeEdit" parent="ScrollContainer/Container/MarginContainer/VBoxContainer" unique_id=896685689]
-layout_mode = 2
-size_flags_vertical = 0
+size_flags_horizontal = 17
+size_flags_vertical = 19
 theme_override_colors/caret_color = Color(0.68235296, 0.6862745, 0.6784314, 1)
 theme_override_colors/background_color = Color(0.11372549, 0.12156863, 0.12941177, 1)
 theme_override_colors/line_number_color = Color(0.7254902, 0.73333335, 0.73333335, 1)
@@ -115,10 +237,8 @@ scroll_past_end_of_file = true
 syntax_highlighter = SubResource("SyntaxHighlighter_5sqtr")
 highlight_all_occurrences = true
 line_folding = true
-gutters_draw_executing_lines = true
 gutters_draw_line_numbers = true
-code_completion_enabled = true
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="ScrollContainer/Container/MarginContainer/VBoxContainer" unique_id=1472144610]
+[node name="Control2" type="Control" parent="ScrollContainer/HBoxContainer" unique_id=21242164]
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_horizontal = 19

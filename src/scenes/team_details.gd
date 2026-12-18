@@ -1,67 +1,53 @@
 @tool
 extends Container
 
-const CHILD_MIN_X: float = 350
+const CHAR_INFO := preload("res://src/scenes/character_select_info.gd")
 
-@onready var children_rects: Dictionary[Node, Rect2]= {
-	$Char1: Rect2(),
-	$Char2: Rect2(),
-	$Char3: Rect2(),
-	$Char4: Rect2(),
-}
+@onready var char_1: CHAR_INFO = $GridContainer/Char1
+@onready var char_2: CHAR_INFO = $GridContainer/Char2
+@onready var char_3: CHAR_INFO = $GridContainer/Char3
+@onready var char_4: CHAR_INFO = $GridContainer/Char4
 
-@onready var char_1: MarginContainer = $Char1
-@onready var char_2: MarginContainer = $Char2
-@onready var char_3: MarginContainer = $Char3
-@onready var char_4: MarginContainer = $Char4
+@onready var char_info_arr: Array[CHAR_INFO] = [
+	char_1,
+	char_2,
+	char_3,
+	char_4,
+]
 
-var min_size := Vector2()
+@onready var visibility_btns: Array[Button] = [
+	char_1.relic_info_visibility_btn,
+	char_2.relic_info_visibility_btn,
+	char_3.relic_info_visibility_btn,
+	char_4.relic_info_visibility_btn,
+]
 
-func _notification(what):
-	if what == NOTIFICATION_PRE_SORT_CHILDREN:
-		var ratio := size.x / CHILD_MIN_X
-		
-		var size_y =  max(
-			char_4.get_minimum_size().y,
-			char_4.get_minimum_size().y,
-			char_4.get_minimum_size().y,
-			char_4.get_minimum_size().y,
-		)
-		
-		var char_1_rect := Rect2(0, 0, 350, size_y)
-		var char_2_rect := Rect2(0, 0, 350, size_y)
-		var char_3_rect := Rect2(0, 0, 350, size_y)
-		var char_4_rect := Rect2(0, 0, 350, size_y)
-		
-		match ratio:
-			1.0:
-				char_2_rect.position.y = size_y
-				char_3_rect.position.y = size_y * 2
-				char_4_rect.position.y = size_y * 3
-				
-				min_size.y = size_y * 4
-			2.0, 3.0:
-				char_2_rect.position.x = CHILD_MIN_X
-				char_4_rect.position.x = CHILD_MIN_X
-				
-				char_3_rect.position.y = size_y
-				char_4_rect.position.y = size_y
-				min_size.y = size_y * 2
-			4.0:
-				char_2_rect.position.x = CHILD_MIN_X
-				char_3_rect.position.x = CHILD_MIN_X * 2
-				char_4_rect.position.x = CHILD_MIN_X * 3
-				min_size.y = size_y
-		
-		fit_child_in_rect(char_1, char_1_rect)
-		fit_child_in_rect(char_2, char_2_rect)
-		fit_child_in_rect(char_3, char_3_rect)
-		fit_child_in_rect(char_4, char_4_rect)
+@onready var grid_container: GridContainer = $GridContainer
 
+var toggled_on := false
 
+func _ready() -> void:
+	for btn in visibility_btns:
+		btn.pressed.connect(_toggle_relic_info_visability)
+
+func _toggle_relic_info_visability():
+	toggled_on = not toggled_on
+	for c: CHAR_INFO in [char_1, char_2, char_3, char_4]:
+		c.toggle_relic_info_visibility(toggled_on)
+	
+	#for char_container in chars:
+	#	if char_container != except:
+	#		char_container.relic_info_visibility_btn.set_block_signals(true)
+	#		char_container.relic_info_visibility_btn.button_pressed = toggled_on
+	#		char_container.relic_info_visibility_btn.set_block_signals(false)
+	#		
+	
+	return
 
 func _get_minimum_size() -> Vector2:
-	return min_size
+	if not is_node_ready():
+		return Vector2.ZERO
+	return Vector2(350, grid_container.size.y)
 
 func _get_allowed_size_flags_horizontal() -> PackedInt32Array:
 	return PackedInt32Array()

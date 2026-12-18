@@ -1,18 +1,20 @@
 @tool
-extends MarginContainer
+extends PanelContainer
 
+const SVG_DOWN_ICON = preload("uid://cftfky3kw5vj8")
+const SVG_UP_ICON = preload("uid://dro3tmfdgnal3")
 
-var min_size := Vector2()
+@onready var charater_banner_image: TextureRect = $"VBoxContainer/Charater Banner Image"
+@onready var lightcone_info: PanelContainer = $"VBoxContainer/Lightcone Info"
+@onready var relic_info: PanelContainer = $"VBoxContainer/Relic Info"
 
-func _get_minimum_size() -> Vector2:
-	return min_size
-#
-#func _get_maximum_size() -> Vector2:
-#	return Vector2(350, 0)
+@onready var relic_info_visibility_btn: Button = $"HBoxContainer/Relic Info Visibility Button"
+@onready var x_button: Button = $"HBoxContainer/X Button"
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_RESIZED:
-		min_size = size
-		
-		
-		#print(get_minimum_size())
+func toggle_relic_info_visibility(to) -> void:
+	if to:
+		relic_info_visibility_btn.icon = SVG_UP_ICON
+		relic_info.show()
+	else:
+		relic_info_visibility_btn.icon = SVG_DOWN_ICON
+		relic_info.hide()

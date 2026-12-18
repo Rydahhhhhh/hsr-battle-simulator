@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cq7kwqbdufew6" path="res://src/scenes/character_select_info.gd" id="1_tc67c"]
 [ext_resource type="Texture2D" uid="uid://dcfmxv4kicc6a" path="res://src/assets/textures/SubTabIcon_1014.png" id="2_itto0"]
-[ext_resource type="Texture2D" uid="uid://o38irf0wpfwv" path="res://src/assets/textures/23045.png" id="3_itto0"]
+[ext_resource type="PackedScene" uid="uid://dyw44xe5f35dd" path="res://src/scenes/lightcone_info_container.tscn" id="3_oejxn"]
 [ext_resource type="PackedScene" uid="uid://cua5w7qf0ev1c" path="res://src/scenes/relic_info.tscn" id="4_fvfym"]
+[ext_resource type="Texture2D" uid="uid://cftfky3kw5vj8" path="res://src/assets/icons/svg_down_icon.svg" id="5_7fria"]
+[ext_resource type="Texture2D" uid="uid://dyhg1otaqe226" path="res://src/assets/icons/svgexport-2.svg" id="6_7fria"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgrex"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lllci"]
 content_margin_left = 8.0
+content_margin_top = 8.0
 content_margin_right = 8.0
+content_margin_bottom = 8.0
 bg_color = Color(0.1764706, 0.15686275, 0.18431373, 1)
 border_width_left = 1
 border_width_top = 1
@@ -15,43 +19,31 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.4, 0.34117648, 0.43137255, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d8svl"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_amu7o"]
 bg_color = Color(0.25882354, 0.21568628, 0.27058825, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.4, 0.34117648, 0.43137255, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
-[node name="Character select info" type="MarginContainer" unique_id=1446187186]
-offset_right = 364.0
-offset_bottom = 597.0
-size_flags_horizontal = 19
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ln0cv"]
+bg_color = Color(1, 0.5921569, 0.6745098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="PanelContainer" type="PanelContainer" unique_id=929807018]
+offset_right = 348.0
+offset_bottom = 205.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lllci")
 script = ExtResource("1_tc67c")
+metadata/_edit_group_ = true
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=658955479]
-visible = false
-layout_mode = 2
-color = Color(0.1764706, 0.15686275, 0.18431373, 1)
-
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=929807018]
-layout_mode = 2
-size_flags_horizontal = 17
-size_flags_vertical = 17
-theme_override_styles/panel = SubResource("StyleBoxFlat_jgrex")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1854832612]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1854832612]
 layout_mode = 2
 
-[node name="Charater Banner Image" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=787665557]
+[node name="Charater Banner Image" type="TextureRect" parent="VBoxContainer" unique_id=787665557]
 texture_filter = 6
 custom_minimum_size = Vector2(332, 115)
 custom_maximum_size = Vector2(332, 115)
@@ -62,34 +54,39 @@ texture = ExtResource("2_itto0")
 expand_mode = 5
 stretch_mode = 4
 
-[node name="LC Container" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=516421003]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_d8svl")
-metadata/_edit_group_ = true
-
-[node name="LC Inner Container" type="HBoxContainer" parent="PanelContainer/VBoxContainer/LC Container" unique_id=2051560784]
+[node name="Lightcone Info" parent="VBoxContainer" unique_id=257315502 instance=ExtResource("3_oejxn")]
 layout_mode = 2
 
-[node name="Lightone Image" type="TextureRect" parent="PanelContainer/VBoxContainer/LC Container/LC Inner Container" unique_id=2096231000]
-texture_filter = 4
+[node name="Relic Info" parent="VBoxContainer" unique_id=313022798 instance=ExtResource("4_fvfym")]
+visible = false
 layout_mode = 2
-texture = ExtResource("3_itto0")
-expand_mode = 3
-stretch_mode = 4
+size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/LC Container/LC Inner Container" unique_id=401075168]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=529009975]
 layout_mode = 2
+size_flags_vertical = 0
+alignment = 2
 
-[node name="Lightone Name" type="Label" parent="PanelContainer/VBoxContainer/LC Container/LC Inner Container/VBoxContainer" unique_id=1222890302]
+[node name="Relic Info Visibility Button" type="Button" parent="HBoxContainer" unique_id=30417764]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-text = "Indelible Promise"
+theme_override_constants/icon_max_width = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_amu7o")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_amu7o")
+theme_override_styles/hover = SubResource("StyleBoxFlat_amu7o")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_amu7o")
+theme_override_styles/focus = SubResource("StyleBoxFlat_amu7o")
+icon = ExtResource("5_7fria")
+icon_alignment = 1
 
-[node name="Lightocne Level" type="Label" parent="PanelContainer/VBoxContainer/LC Container/LC Inner Container/VBoxContainer" unique_id=839525941]
+[node name="X Button" type="Button" parent="HBoxContainer" unique_id=908870914]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-text = "Lvl 80/80"
-
-[node name="Relic Info" parent="PanelContainer/VBoxContainer" unique_id=313022798 instance=ExtResource("4_fvfym")]
-layout_mode = 2
-
-[node name="Invisible Node" type="Control" parent="PanelContainer/VBoxContainer" unique_id=1305631384]
-layout_mode = 2
+theme_override_constants/icon_max_width = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_ln0cv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ln0cv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ln0cv")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ln0cv")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ln0cv")
+icon = ExtResource("6_7fria")
+icon_alignment = 1
