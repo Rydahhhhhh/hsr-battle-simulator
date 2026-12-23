@@ -8,12 +8,7 @@ const CHAR_INFO := preload("res://src/scenes/character_select_info.gd")
 @onready var char_3: CHAR_INFO = $GridContainer/Char3
 @onready var char_4: CHAR_INFO = $GridContainer/Char4
 
-@onready var char_info_arr: Array[CHAR_INFO] = [
-	char_1,
-	char_2,
-	char_3,
-	char_4,
-]
+@onready var char_info_arr: Array[CHAR_INFO] = [char_1, char_2, char_3, char_4]
 
 @onready var visibility_btns: Array[Button] = [
 	char_1.relic_info_visibility_btn,

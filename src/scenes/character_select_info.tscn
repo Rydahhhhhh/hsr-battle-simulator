@@ -58,7 +58,6 @@ stretch_mode = 4
 layout_mode = 2
 
 [node name="Relic Info" parent="VBoxContainer" unique_id=313022798 instance=ExtResource("4_fvfym")]
-visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
